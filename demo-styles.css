@@ -1,0 +1,707 @@
+/* ==========================================================================
+   DEMO PALETTE OVERRIDE (Non-destructive demo on port 3001)
+   Palette:
+   - Crimson:   #B50E2A
+   - Vermilion: #E9380B
+   - Saffron:   #F77F13
+   - Marigold:  #F7E3A1 (updated from #FBB917)
+   - Teal:      #249EA0
+   ========================================================================== */
+
+:root {
+  --cream: #FFFDF8;
+  --cocoa: #2A1215;
+  --tomato: #E9380B;
+  --butter: #F7E3A1;
+  --basil: #249EA0;
+
+  --crimson: #B50E2A;
+  --saffron: #F77F13;
+  --marigold-soft: #F7E3A1;
+
+  --background: 42 100% 99%;
+  --foreground: 352 40% 12%;
+  --card: 42 100% 99%;
+  --popover: 42 100% 99%;
+  --primary: 352 40% 12%;
+  --secondary: 43 96% 54%;
+  --muted: 40 45% 93%;
+  --muted-foreground: 352 20% 34%;
+  --accent: 181 63% 38%;
+  --destructive: 12 91% 48%;
+  --border: 35 30% 84%;
+  --input: 35 30% 84%;
+}
+
+/* South Indian Kolam & Temple-Arch wall motif on solid/scrolled header */
+.site-header.solid-header,
+.site-header.is-scrolled {
+  background-color: #FFFDF8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' viewBox='0 0 96 80'%3E%3Cg fill='none' stroke='%23B50E2A' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M0 72 Q24 52 48 72 Q72 52 96 72'/%3E%3Cpath d='M12 40 C12 22 36 22 36 40 C36 58 12 58 12 40 Z'/%3E%3Cpath d='M60 40 C60 22 84 22 84 40 C84 58 60 58 60 40 Z'/%3E%3Cpath d='M48 10 L56 22 L48 34 L40 22 Z' stroke='%23D98A16' stroke-opacity='0.14'/%3E%3Ccircle cx='24' cy='40' r='2.5' fill='%23D98A16' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='72' cy='40' r='2.5' fill='%23D98A16' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='48' cy='58' r='2' fill='%23B50E2A' fill-opacity='0.1' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  border-bottom: 2px solid rgba(217, 138, 22, 0.28);
+}
+
+/* Header Brand Mark matches the original #4A1D09 + #F7E3A1 + #FFF9EF logo, enhanced & enlarged */
+.brand-mark {
+  background: linear-gradient(180deg, #56230C 0%, #421907 100%);
+  border: 1.5px solid rgba(247, 227, 161, 0.55);
+  border-radius: 12px;
+  padding: 8px 18px 8px 13px;
+  gap: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 239, 0.16),
+    0 6px 20px rgba(40, 21, 13, 0.24);
+}
+
+.brand-main {
+  color: #FFF9EF;
+  font-size: 21px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.brand-shri {
+  font-size: 18px;
+}
+
+.brand-gopuram {
+  color: #F7E3A1;
+  width: 34px;
+  height: 40px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.brand-gopuram rect[fill="#4A1D09"],
+.brand-gopuram path[fill="#4A1D09"] {
+  fill: #4A1D09;
+}
+
+.brand-cafe,
+.brand-line {
+  color: #F7E3A1;
+}
+
+.brand-cafe {
+  font-size: 13px;
+}
+
+.brand-line {
+  background-color: #F7E3A1;
+}
+
+@media (max-width: 767px) {
+  .brand-mark {
+    padding: 6px 12px 6px 9px;
+    gap: 8px;
+  }
+  .brand-gopuram {
+    width: 26px;
+    height: 31px;
+  }
+  .brand-main {
+    font-size: 16px;
+  }
+  .brand-shri {
+    font-size: 14px;
+  }
+  .brand-cafe {
+    font-size: 10.5px;
+  }
+}
+
+/* Nav Pills */
+.nav-pill.tomato {
+  background-color: var(--tomato);
+  color: var(--cream);
+}
+
+.nav-pill.butter {
+  background-color: var(--butter);
+  color: var(--cocoa);
+}
+
+.nav-pill.green {
+  background-color: var(--basil);
+  color: var(--cream);
+}
+
+/* Hero & Pill Buttons */
+.pill-button.butter {
+  background-color: var(--butter);
+  color: var(--cocoa);
+}
+
+.pill-button.tomato {
+  background-color: var(--tomato);
+  color: var(--cream);
+}
+
+.pill-button.tomato:hover {
+  background-color: var(--crimson);
+}
+
+.pill-button.green {
+  background-color: var(--basil);
+  color: var(--cream);
+}
+
+.kitchen-stamp {
+  background-color: var(--butter);
+  color: var(--cocoa);
+}
+
+.hero-signoff {
+  color: var(--butter);
+}
+
+/* Soften large marigold panels for pleasant long-form reading */
+.about-panel,
+.cookbook-feature,
+.butter-banner,
+.recipe-detail-hero,
+.related-section,
+.book-story,
+.cart-summary {
+  background-color: var(--marigold-soft);
+}
+
+.cookbook-sticker {
+  background-color: var(--saffron);
+  color: var(--cream);
+}
+
+/* Saffron accents for numbers & prices */
+.step-num,
+.menu-price {
+  color: var(--saffron);
+}
+
+.tomato-text {
+  color: var(--tomato);
+}
+
+/* Remove small colored dots from all card images on demo preview (port 3001) */
+.recipe-dot {
+  display: none !important;
+}
+
+/* ==========================================================================
+   GLOSSY SLIDER "SAVE ME A SEAT" BUTTON (Blended with Rameshwaram Palette)
+   ========================================================================== */
+#newsletter-form .seat-slider-btn {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  padding: 0;
+  background: #2A1215;
+  border: 2px solid #4A1D09;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 12px 24px rgba(20, 8, 10, 0.25);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#newsletter-form .seat-slider-btn .slider {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: 76px;
+  background: linear-gradient(180deg, #FFF0B3, #F7E3A1);
+  border-radius: 999px;
+  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 5px rgba(74, 29, 9, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+#newsletter-form .seat-slider-btn:hover .slider,
+#newsletter-form .seat-slider-btn:focus-visible .slider {
+  width: calc(100% - 10px);
+}
+
+#newsletter-form .seat-slider-btn .icon-arrow {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: #2A1215;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#newsletter-form .seat-slider-btn:hover .icon-arrow,
+#newsletter-form .seat-slider-btn:focus-visible .icon-arrow {
+  opacity: 0;
+  transform: translateX(36px);
+}
+
+#newsletter-form .seat-slider-btn .icon-seat {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: #2A1215;
+  opacity: 0;
+  transform: translateX(-36px) scale(0.7);
+  transition: opacity 0.8s ease 0.2s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#newsletter-form .seat-slider-btn:hover .icon-seat,
+#newsletter-form .seat-slider-btn:focus-visible .icon-seat {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+#newsletter-form .seat-slider-btn .text {
+  position: relative;
+  padding-left: 68px;
+  color: #FFFDF8;
+  font-family: var(--label-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+#newsletter-form .seat-slider-btn:hover .text,
+#newsletter-form .seat-slider-btn:focus-visible .text {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+@media (max-width: 767px) {
+  #newsletter-form .seat-slider-btn {
+    height: 54px;
+  }
+  #newsletter-form .seat-slider-btn .slider {
+    width: 64px;
+  }
+  #newsletter-form .seat-slider-btn .text {
+    padding-left: 58px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #newsletter-form .seat-slider-btn *,
+  #newsletter-form .seat-slider-btn .slider {
+    transition: none !important;
+  }
+}
+
+/* Vertically & horizontally center text in #cuisine-filter and #meal-filter */
+#cuisine-filter,
+#meal-filter {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 50px;
+  line-height: 48px;
+  padding: 0 38px;
+  text-align: center;
+  text-align-last: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232A1215' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FULL CAFE MENU SECTION (ON RECIPES.HTML / MENU PAGE - PORT 3001)
+   ========================================================================== */
+.full-menu-section {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.full-menu-header {
+  margin-bottom: 28px;
+}
+
+.full-menu-header h2 {
+  font-size: clamp(40px, 4.8vw, 68px);
+  margin-top: 10px;
+}
+
+.menu-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.menu-cat-tab {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border));
+  background: #fff;
+  color: var(--cocoa);
+  font-family: var(--label-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-cat-tab:hover {
+  border-color: var(--crimson);
+  transform: translateY(-1px);
+}
+
+.menu-cat-tab.is-active {
+  background: var(--crimson);
+  color: var(--cream);
+  border-color: var(--crimson);
+}
+
+.menu-cat-block {
+  margin-bottom: 52px;
+}
+
+.menu-cat-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.menu-cat-title-row h3 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.menu-cat-title-row p {
+  font-size: 14px;
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+}
+
+.full-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.full-menu-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.full-menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(42, 18, 21, 0.08);
+}
+
+.full-menu-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: hsl(var(--muted));
+}
+
+.full-menu-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.full-menu-card:hover .full-menu-card-img img {
+  transform: scale(1.04);
+}
+
+.full-menu-price-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--cocoa);
+  font-family: var(--display-font);
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 10px rgba(42, 18, 21, 0.16);
+}
+
+.full-menu-card-body {
+  padding: 18px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.full-menu-card-body h4 {
+  font-size: 22px;
+  line-height: 1.08;
+}
+
+.full-menu-card-body p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: hsl(var(--muted-foreground));
+}
+
+.full-menu-card-footer {
+  padding: 0 20px 18px;
+}
+
+.full-menu-add-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--tomato);
+  color: var(--cream);
+  font-family: var(--label-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.full-menu-add-btn:hover {
+  background: var(--crimson);
+  transform: translateY(-1px);
+}
+
+.full-menu-add-btn.is-added {
+  background: var(--basil);
+}
+
+.menu-cat-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.menu-cat-header-bar .menu-cat-title-row {
+  margin-bottom: 0;
+}
+
+.menu-page-ref-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border));
+  background: var(--marigold-soft);
+  color: var(--cocoa);
+  font-family: var(--label-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menu-page-ref-btn:hover {
+  background: var(--butter);
+}
+
+.menu-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 8, 10, 0.86);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.menu-lightbox.is-open {
+  display: flex;
+}
+
+.menu-lightbox-inner {
+  position: relative;
+  max-width: 680px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.menu-lightbox-inner img {
+  max-height: 82vh;
+  width: auto;
+  border-radius: 6px;
+}
+
+.menu-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--crimson);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Search Autocomplete Dropdown (#recipe-search) */
+.search-box {
+  position: relative;
+}
+
+.search-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #FFFDF8;
+  border: 1.5px solid hsl(var(--border));
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(42, 18, 21, 0.16);
+  z-index: 60;
+  display: none;
+}
+
+.search-autocomplete.is-open {
+  display: block;
+}
+
+.search-ac-item {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-bottom: 1px solid hsl(var(--border));
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--cocoa);
+}
+
+.search-ac-item:last-child {
+  border-bottom: none;
+}
+
+.search-ac-item:hover {
+  background: var(--marigold-soft);
+}
+
+.search-ac-name {
+  font-family: var(--body-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-ac-meta {
+  font-family: var(--label-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .full-menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .full-menu-section {
+    margin-top: 52px;
+    padding-top: 40px;
+  }
+  .full-menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Peacock Teal Newsletter & Footer with Marigold & Cream contrast */
+.newsletter-section,
+.site-footer {
+  background-color: var(--basil);
+  color: var(--cream);
+}
+
+.newsletter-frame {
+  border-color: rgba(255, 253, 248, 0.35);
+}
+
+.newsletter-form input[type="text"],
+.newsletter-form input[type="email"] {
+  background: rgba(255, 253, 248, 0.1);
+  border-color: rgba(255, 253, 248, 0.45);
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255, 253, 248, 0.78);
+}
+
+.newsletter-form input:focus {
+  border-color: var(--butter);
+}
+
+.consent-row a {
+  color: #FFFDF8;
+  font-weight: 700;
+}
+
+.footer-wordmark {
+  color: var(--butter);
+}
+
+.footer-links a:hover {
+  color: var(--butter);
+}
+
+.slot-chip.is-selected {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.day-chip.is-selected {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+/* Remove "Let's cook ↓" button and "#lets-cook" section on demo preview (port 3001) */
+.recipe-detail-copy a[href="#lets-cook"],
+#lets-cook {
+  display: none !important;
+}

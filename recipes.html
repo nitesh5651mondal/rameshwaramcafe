@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes &amp; Menu — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset">
+    <section class="butter-banner">
+      <div class="butter-banner-grid">
+        <div>
+          <span class="eyebrow">A little inspiration for your next tiffin</span>
+          <h1>WHAT ARE<br>YOU <span class="tomato-text">CRAVING?</span></h1>
+          <p>From paper-crisp ghee dosas to frothy brass-tumbler filter coffee. Explore our house recipes and signature plates.</p>
+        </div>
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <img src="assets/ghee-podi-idli.jpg" alt="Ghee podi idli">
+          </div>
+          <p class="polaroid-caption">Pure ghee. Roasted podi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="recipes-main">
+      <form class="recipe-filters" id="recipe-filter-form">
+        <div class="filter-group">
+          <label for="recipe-search">Find a dish or recipe</label>
+          <div class="search-box">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="recipe-search" type="text" placeholder="Dosa, podi idli, filter coffee…">
+            <button type="submit" class="search-submit" aria-label="Search recipes">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="cuisine-filter">Style</label>
+          <select id="cuisine-filter">
+            <option value="all">All styles</option>
+            <option value="South Indian">South Indian</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Heritage">Heritage</option>
+            <option value="Filter Brew">Filter Brew</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="meal-filter">Meal type</label>
+          <select id="meal-filter">
+            <option value="all">Any time of day</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Beverage">Beverage</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="recipe-count" id="recipe-count">6 signature dishes &amp; recipes</div>
+      <div class="recipe-grid" id="recipes-grid"></div>
+    </section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("recipe-search");
+      const cuisineSelect = document.getElementById("cuisine-filter");
+      const mealSelect = document.getElementById("meal-filter");
+      const countEl = document.getElementById("recipe-count");
+      const gridEl = document.getElementById("recipes-grid");
+      const form = document.getElementById("recipe-filter-form");
+
+      function applyFilters(withLoading) {
+        const q = searchInput.value.trim().toLowerCase();
+        const cuisine = cuisineSelect.value;
+        const meal = mealSelect.value;
+
+        const filtered = window.CAFE_DATA.recipes.filter((r) => {
+          const matchQ = !q || r.title.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q);
+          const matchC = cuisine === "all" || r.cuisine === cuisine;
+          const matchM = meal === "all" || r.mealType === meal;
+          return matchQ && matchC && matchM;
+        });
+
+        if (withLoading) {
+          countEl.textContent = "Grinding something fresh…";
+          setTimeout(() => renderList(filtered), 180);
+        } else {
+          renderList(filtered);
+        }
+      }
+
+      function renderList(items) {
+        countEl.textContent = `${items.length} ${items.length === 1 ? "signature dish" : "signature dishes"} to explore`;
+        if (items.length === 0) {
+          gridEl.innerHTML = `<p style="grid-column: 1/-1; font-style: italic;">No dishes matched that search. Try clearing a filter or searching for “dosa” or “idli”.</p>`;
+          return;
+        }
+        gridEl.innerHTML = items.map(window.renderRecipeCard).join("");
+      }
+
+      form.addEventListener("submit", (e) => { e.preventDefault(); applyFilters(true); });
+      searchInput.addEventListener("input", () => applyFilters(false));
+      cuisineSelect.addEventListener("change", () => applyFilters(true));
+      mealSelect.addEventListener("change", () => applyFilters(true));
+
+      applyFilters(false);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Stories — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset">
+    <section class="butter-banner">
+      <div class="butter-banner-grid">
+        <div>
+          <span class="eyebrow">The tiffin watchlist</span>
+          <h1>LESS RUSHING.<br><span class="tomato-text">MORE ROASTING.</span></h1>
+          <p>Step inside the 5 AM rhythm of Rameshwaram Cafe—stone-grinding batters, roasting gunpowder podi, and pulling frothy brass-tumbler filter coffee.</p>
+        </div>
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <img src="assets/filter-coffee.jpg" alt="Brass davara filter coffee">
+          </div>
+          <p class="polaroid-caption">Watch. Brew. Savour every sip.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="videos-grid">
+      <article class="video-card-box">
+        <div class="video-player-frame" data-yt="M7lc1UVf-VE">
+          <button type="button" class="video-thumb-btn" aria-label="Play The Secret to Crisp Masala Roast Dosa">
+            <img src="assets/hero-dosa.jpg" alt="Masala Roast Dosa">
+            <span class="play-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+          </button>
+        </div>
+        <h3>The secret to crisp Masala Roast Dosa</h3>
+        <p>How we ferment our rice-urad batter overnight, season the cast-iron tawa, and swirl paper-thin golden dosas with pure cow ghee.</p>
+        <div class="video-card-links">
+          <a href="recipe.html?slug=masala-roast-dosa" class="text-link">Read the recipe →</a>
+          <a href="menu.html" class="text-link">Order pickup ↗</a>
+        </div>
+      </article>
+
+      <article class="video-card-box">
+        <div class="video-player-frame" data-yt="M7lc1UVf-VE">
+          <button type="button" class="video-thumb-btn" aria-label="Play Brewing Brass Davara Filter Coffee">
+            <img src="assets/filter-coffee.jpg" alt="Brass Davara Filter Coffee">
+            <span class="play-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+          </button>
+        </div>
+        <h3>Brewing Brass Davara Filter Coffee</h3>
+        <p>First-press 80:20 Arabica-chicory decoction, boiling farm milk, and the signature high-pour foam technique.</p>
+        <div class="video-card-links">
+          <a href="recipe.html?slug=brass-davara-filter-coffee" class="text-link">Read the brew guide →</a>
+          <a href="menu.html" class="text-link">Order pickup ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll(".video-player-frame").forEach((frame) => {
+      const btn = frame.querySelector(".video-thumb-btn");
+      btn.addEventListener("click", () => {
+        const ytId = frame.dataset.yt;
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Kitchen story video"></iframe>`;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    { "source": "/api/orders", "destination": "/api/orders.js" },
+    { "source": "/api/orders/(.*)", "destination": "/api/orders.js" },
+    { "source": "/owner", "destination": "/owner.html" },
+    { "source": "/kitchen", "destination": "/owner.html" },
+    { "source": "/recipes", "destination": "/recipes.html" },
+    { "source": "/recipe", "destination": "/recipe.html" },
+    { "source": "/menu", "destination": "/menu.html" },
+    { "source": "/cookbook", "destination": "/cookbook.html" },
+    { "source": "/book", "destination": "/book.html" },
+    { "source": "/cart", "destination": "/cart.html" },
+    { "source": "/videos", "destination": "/videos.html" },
+    { "source": "/privacy", "destination": "/privacy.html" }
+  ]
+}

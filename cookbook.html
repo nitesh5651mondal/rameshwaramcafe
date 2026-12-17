@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantry &amp; Recipe Book — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset">
+    <section class="cookbook-hero">
+      <div class="cookbook-media">
+        <img src="assets/ghee-podi-idli.jpg" alt="The Rameshwaram Cafe Table recipe book and house gunpowder podi">
+        <div class="cookbook-sticker">OUR PANTRY &amp; BOOK.</div>
+      </div>
+
+      <div class="cookbook-copy">
+        <span class="eyebrow">Pre-order bundle · $24.00</span>
+        <h1>THE RAMESHWARAM <span class="tomato-text">TABLE.</span></h1>
+        <p>Bring the warmth of our tiffin counter home. Includes our hardcover recipe book, a jar of small-batch gunpowder podi, and 250g of our 80:20 filter coffee roast.</p>
+
+        <div class="cookbook-order-row">
+          <div>
+            <label for="book-copies" class="eyebrow" style="display: block; margin-bottom: 6px;">Sets</label>
+            <input id="book-copies" class="qty-input" type="number" min="1" max="20" value="1">
+          </div>
+          <button type="button" class="pill-button green" id="preorder-btn" style="margin-top: 20px;">
+            Pre-order your set
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div id="cookbook-feedback" class="eyebrow" style="color: var(--basil); min-height: 18px; margin-bottom: 12px;"></div>
+        <a href="#edition-details" class="text-link">View what’s inside ↓</a>
+      </div>
+    </section>
+
+    <section id="edition-details" class="book-story">
+      <div class="book-story-inner">
+        <div>
+          <span class="eyebrow">Inside the box</span>
+          <h2>CRAFTED FOR MORNING RITUALS.</h2>
+        </div>
+        <div>
+          <p>60+ heritage South Indian tiffin recipes—from overnight batter fermentation ratios to three-chutney pairings, sambar spice blends, and brass-filter coffee brewing.</p>
+          <p style="margin-top: 16px;">Every set is packed with freshly roasted gunpowder podi and Chickmagalur estate filter coffee, sealed the same morning it ships.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("preorder-btn").addEventListener("click", () => {
+      const qty = Math.max(1, parseInt(document.getElementById("book-copies").value, 10) || 1);
+      window.CAFE_CART.add({
+        id: "rameshwaram-pantry-book",
+        title: "The Rameshwaram Table (Book & Pantry Set)",
+        price: 24.00,
+        qty,
+        meta: "Hardcover book + gunpowder podi + filter coffee",
+        image: window.CAFE_DATA.images.podiIdli
+      });
+      document.getElementById("cookbook-feedback").textContent = `Added ${qty} ${qty === 1 ? "set" : "sets"} to your basket ✓`;
+    });
+  </script>
+</body>
+</html>

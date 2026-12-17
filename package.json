@@ -1,0 +1,11 @@
+{
+  "name": "rameshwaram-cafe",
+  "version": "1.0.0",
+  "description": "श्री Rameshwaram Cafe — South Indian Tiffin & Filter Coffee web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["rameshwaram-cafe", "restaurant", "tiffin", "nodejs"],
+  "license": "MIT"
+}

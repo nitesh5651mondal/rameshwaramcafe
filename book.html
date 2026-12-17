@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Table — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset">
+    <section class="book-hero">
+      <img src="assets/south-indian-feast.jpg" alt="Shared tiffin table at Rameshwaram Cafe">
+      <div class="book-hero-card">
+        <span class="eyebrow">60 min at the table · $20.00 deposit</span>
+        <h1>BOOK A TABLE AT <span class="tomato-text">RAMESHWARAM.</span></h1>
+        <p>Rameshwaram Cafe, 100 Feet Road, Indiranagar. Pick a date and time below—your $20.00 deposit goes straight toward your tiffin bill.</p>
+      </div>
+    </section>
+
+    <section class="slot-picker">
+      <span class="eyebrow">Open daily 6:30 AM – 11:00 PM · Indiranagar</span>
+      <h2>SAVE ME A SEAT.</h2>
+      <p style="color: hsl(var(--muted-foreground));">Deposit $20.00 · Applied in full to your final bill.</p>
+
+      <div class="day-rail" id="day-rail"></div>
+      <div class="slot-grid" id="slot-grid"></div>
+
+      <button type="button" class="pill-button tomato" id="reserve-btn">
+        Pay deposit &amp; reserve
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <div id="reserve-feedback" style="margin-top: 16px; font-weight: 600; color: var(--basil);"></div>
+    </section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const dayRail = document.getElementById("day-rail");
+      const slotGrid = document.getElementById("slot-grid");
+      const times = ["7:30 AM", "8:30 AM", "9:30 AM", "12:30 PM", "1:30 PM", "5:30 PM", "7:00 PM", "8:30 PM"];
+
+      const days = [];
+      const base = new Date();
+      for (let i = 0; i < 60; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        days.push({
+          label: d.toLocaleDateString("en-US", { weekday: "short" }),
+          date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+          iso: d.toISOString().slice(0, 10)
+        });
+      }
+
+      let selectedDay = days[0];
+      let selectedTime = times[1];
+
+      dayRail.innerHTML = days.map((d, idx) => `
+        <button type="button" class="day-chip ${idx === 0 ? "is-selected" : ""}" data-iso="${d.iso}">
+          <div class="eyebrow" style="display:block;">${d.label}</div>
+          <div style="font-weight:700; font-size:14px; margin-top:4px;">${d.date}</div>
+        </button>
+      `).join("");
+
+      slotGrid.innerHTML = times.map((t, idx) => `
+        <button type="button" class="slot-chip ${idx === 1 ? "is-selected" : ""}" data-time="${t}">${t}</button>
+      `).join("");
+
+      dayRail.querySelectorAll(".day-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dayRail.querySelectorAll(".day-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedDay = days.find((d) => d.iso === btn.dataset.iso);
+        });
+      });
+
+      slotGrid.querySelectorAll(".slot-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          slotGrid.querySelectorAll(".slot-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedTime = btn.dataset.time;
+        });
+      });
+
+      document.getElementById("reserve-btn").addEventListener("click", () => {
+        window.CAFE_CART.add({
+          id: `table-${selectedDay.iso}-${selectedTime}`,
+          title: `Table Reservation (${selectedDay.date} · ${selectedTime})`,
+          price: 20.00,
+          meta: "Rameshwaram Cafe, Indiranagar",
+          image: window.CAFE_DATA.images.feast
+        });
+        document.getElementById("reserve-feedback").textContent =
+          `Deposit for ${selectedDay.label}, ${selectedDay.date} at ${selectedTime} added to your basket ✓`;
+      });
+    });
+  </script>
+</body>
+</html>

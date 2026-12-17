@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish &amp; Recipe — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset" id="recipe-detail-root"></main>
+
+  <div id="newsletter-mount"></div>
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug") || "ghee-podi-idli";
+      const recipe = window.CAFE_DATA.recipes.find((r) => r.slug === slug) || window.CAFE_DATA.recipes[0];
+      document.title = `${recipe.title} — Rameshwaram Cafe`;
+
+      const related = window.CAFE_DATA.recipes.filter((r) => r.slug !== recipe.slug).slice(0, 3);
+      const root = document.getElementById("recipe-detail-root");
+
+      root.innerHTML = `
+        <section class="recipe-detail-hero">
+          <div class="recipe-detail-copy">
+            <a href="recipes.html" class="text-link" style="margin-bottom: 24px;">
+              ← Back to recipes &amp; menu
+            </a>
+            <span class="eyebrow">${recipe.cuisine} · ${recipe.mealType}</span>
+            <h1>${recipe.title}.</h1>
+            <p>${recipe.description}</p>
+            <div class="recipe-detail-stats">
+              <span>${window.CAFE_ICONS.CLOCK_ICON} ${recipe.timeLong}</span>
+              <span>${recipe.serves}</span>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="#lets-cook" class="pill-button green">Let’s cook ↓</a>
+              <a href="menu.html" class="pill-button tomato">Order pickup · $${recipe.price.toFixed(2)}</a>
+            </div>
+          </div>
+          <div class="recipe-detail-media">
+            <img src="${recipe.image}" alt="${recipe.alt}">
+          </div>
+        </section>
+
+        <section id="lets-cook" class="recipe-body">
+          <div class="recipe-body-top">
+            <div>
+              <span class="eyebrow">From tawa to table</span>
+              <h2>LET’S GET COOKING.</h2>
+            </div>
+            <button type="button" class="pill-button butter print-hide" onclick="window.print()">
+              Print recipe
+            </button>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <h3>What you’ll need</h3>
+              <p style="font-style: italic; font-size: 14px; color: hsl(var(--muted-foreground)); margin-top: 6px;">Tap an ingredient as you go.</p>
+              <ul class="ingredients-list" id="ingredients-list">
+                ${recipe.ingredients.map((item) => `
+                  <li>
+                    <button type="button" class="ingredient-btn">
+                      <span class="ingredient-check" aria-hidden="true"></span>
+                      <span>${item}</span>
+                    </button>
+                  </li>
+                `).join("")}
+              </ul>
+
+              <div class="kitchen-note">
+                <h3>Chef’s tawa note</h3>
+                <p>${recipe.note}</p>
+              </div>
+            </div>
+
+            <div>
+              <h3>Method</h3>
+              <div class="method-steps">
+                ${recipe.steps.map((step, idx) => `
+                  <div class="method-step">
+                    <div class="step-num">${String(idx + 1).padStart(2, "0")}</div>
+                    <p>${step}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="related-section">
+          <div class="related-inner">
+            <span class="eyebrow">Keep exploring</span>
+            <h2>WHILE YOU’RE HERE…</h2>
+            <div class="recipe-grid">
+              ${related.map(window.renderRecipeCard).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll(".ingredient-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const checked = btn.classList.toggle("ingredient-checked");
+          btn.querySelector(".ingredient-check").textContent = checked ? "✓" : "";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Kitchen Tickets (KOT) — श्री Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .kot-wrap { max-width: 1120px; margin: 0 auto; padding: 110px 32px 80px; }
+    .kot-top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .kot-top h1 { font-size: clamp(36px, 4.5vw, 56px); margin-top: 8px; }
+    .kot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .kot-card { background: #fff; border: 1.5px solid hsl(var(--border)); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(42,18,21,0.06); }
+    .kot-card-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed hsl(var(--border)); padding-bottom: 10px; }
+    .kot-id { font-family: var(--display-font); font-size: 22px; color: var(--crimson, #B50E2A); }
+    .kot-status { padding: 4px 10px; border-radius: 999px; font-family: var(--label-font); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: var(--butter); color: var(--cocoa); }
+    .kot-status.is-ready { background: var(--basil); color: #fff; }
+    .kot-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    .kot-items li { display: flex; justify-content: space-between; gap: 10px; }
+    .kot-total { border-top: 1px solid hsl(var(--border)); padding-top: 10px; display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; }
+    .kot-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .kot-btn { flex: 1; padding: 9px 12px; border-radius: 999px; border: none; cursor: pointer; font-family: var(--label-font); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: var(--basil); color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="kot-wrap">
+    <div class="kot-top">
+      <div>
+        <span class="eyebrow">Live Kitchen Order Tickets · Auto-refreshing</span>
+        <h1>OWNER <span class="tomato-text">TICKETS.</span></h1>
+      </div>
+      <button type="button" class="pill-button butter" id="refresh-kot">Refresh tickets</button>
+    </div>
+    <div class="kot-grid" id="kot-grid">
+      <p style="font-style: italic;">Loading tickets…</p>
+    </div>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    async function loadTickets() {
+      try {
+        const res = await fetch("/api/orders");
+        const data = await res.json();
+        const grid = document.getElementById("kot-grid");
+        if (!data.orders || data.orders.length === 0) {
+          grid.innerHTML = `<p style="font-style: italic;">No orders yet. When a customer clicks "Complete order" in the basket, their ticket appears here.</p>`;
+          return;
+        }
+        grid.innerHTML = data.orders.map((o) => `
+          <article class="kot-card">
+            <div class="kot-card-head">
+              <span class="kot-id">${o.orderId}</span>
+              <span class="kot-status ${o.status === "Ready" ? "is-ready" : ""}">${o.status || "New"}</span>
+            </div>
+            <div style="font-size:12px; color:hsl(var(--muted-foreground));">${new Date(o.createdAt).toLocaleString()}</div>
+            <ul class="kot-items">
+              ${(o.items || []).map((it) => `<li><span>${it.qty}× ${it.title}</span><span>₹${it.price * it.qty}</span></li>`).join("")}
+            </ul>
+            <div class="kot-total"><span>Total</span><span>₹${o.total}</span></div>
+            <div class="kot-actions">
+              <button type="button" class="kot-btn" onclick="markReady('${o.orderId}')">${o.status === "Ready" ? "Ready ✓" : "Mark Ready"}</button>
+            </div>
+          </article>
+        `).join("");
+      } catch (e) {
+        document.getElementById("kot-grid").innerHTML = `<p>Could not load tickets.</p>`;
+      }
+    }
+    async function markReady(id) {
+      await fetch(`/api/orders/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Ready" })
+      });
+      loadTickets();
+    }
+    document.getElementById("refresh-kot").addEventListener("click", loadTickets);
+    loadTickets();
+    setInterval(loadTickets, 5000);
+  </script>
+</body>
+</html>

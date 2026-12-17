@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Pickup — Rameshwaram Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="page-top-offset">
+    <section class="butter-banner">
+      <div class="butter-banner-grid">
+        <div>
+          <span class="eyebrow">Hot off the tawa</span>
+          <h1>ORDER <span class="tomato-text">PICKUP.</span></h1>
+          <p>Freshly prepared to order at Rameshwaram Cafe, Indiranagar. Packed warm with coconut chutney, tomato chutney, and drumstick sambar.</p>
+        </div>
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <img src="assets/hero-dosa.jpg" alt="Masala Roast Dosa">
+          </div>
+          <p class="polaroid-caption">Pickup · ready in 15 min</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-grid" id="menu-grid"></section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("menu-grid");
+      grid.innerHTML = window.CAFE_DATA.recipes.map((r) => `
+        <article class="menu-card">
+          <div>
+            <div class="menu-card-img">
+              <img src="${r.image}" alt="${r.alt}" loading="lazy">
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-price-row">
+                <span class="eyebrow">${r.cuisine} · ${r.mealType}</span>
+                <span class="menu-price">$${r.price.toFixed(2)}</span>
+              </div>
+              <h3>${r.title}</h3>
+              <p style="font-size: 14px; color: hsl(var(--muted-foreground));">${r.description}</p>
+              <span class="eyebrow" style="color: var(--basil); margin-top: 6px;">${r.pickupNote}</span>
+            </div>
+          </div>
+          <div style="padding: 0 20px 20px;">
+            <button type="button" class="pill-button tomato full-width add-basket-btn" data-slug="${r.slug}">
+              Add to basket
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".add-basket-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const r = window.CAFE_DATA.recipes.find((item) => item.slug === btn.dataset.slug);
+          if (!r) return;
+          window.CAFE_CART.add({
+            id: r.slug,
+            title: r.title,
+            price: r.price,
+            meta: r.pickupNote,
+            image: r.image
+          });
+          const prevText = btn.textContent;
+          btn.textContent = "Added to basket ✓";
+          btn.classList.remove("tomato");
+          btn.classList.add("green");
+          setTimeout(() => {
+            btn.textContent = prevText;
+            btn.classList.remove("green");
+            btn.classList.add("tomato");
+          }, 1100);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

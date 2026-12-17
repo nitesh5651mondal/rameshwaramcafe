@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>श्री Rameshwaram Cafe — South Indian Tiffin &amp; Filter Coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header-mount" data-over-hero="true"></div>
+
+  <main>
+    <!-- Section 0: Split Hero -->
+    <section class="hero">
+      <div class="hero-window hero-left">
+        <img class="hero-bg" src="assets/hero-dosa.jpg" alt="Crispy golden South Indian Masala Dosa with coconut chutney, tomato chutney and sambar">
+        <div class="hero-left-content">
+          <span class="eyebrow">South Indian roots. Freshly ground every morning.</span>
+          <h1>CRISPY DOSA.<br>WARM SOUL.</h1>
+          <p class="hero-desc">Ghee-roasted dosas, pillowy podi idlis, and brass-tumbler filter coffee—crafted from heritage recipes and served hot off the tawa at Rameshwaram Cafe.</p>
+          <div class="hero-ctas">
+            <a href="book.html" class="pill-button butter">
+              Book a table
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="recipes.html" class="hero-text-link">
+              Explore the menu
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="hero-signoff">Brewed with love, श्री Rameshwaram Cafe</div>
+        </div>
+      </div>
+
+      <div class="kitchen-stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="stamp-circle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+          </defs>
+          <text fill="currentColor" font-family="Manrope, sans-serif" font-size="7.4" font-weight="800" letter-spacing="1.4">
+            <textPath href="#stamp-circle">FRESHLY GROUND · GHEE ROASTED · श्री RAMESHWARAM CAFE · </textPath>
+          </text>
+          <g transform="translate(46, 46) scale(1.15)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-window hero-right">
+        <img class="hero-bg" src="assets/filter-coffee.jpg" alt="Traditional South Indian Filter Coffee in a gleaming brass davara and tumbler beside crispy medu vada">
+        <div class="hero-right-bottom">
+          <a href="#favourites" class="hero-scroll" aria-label="Scroll to favourites">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+          <div class="hero-photo-caption">
+            Pull up a chair.<br>The filter coffee is always brewing.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Favourites Carousel -->
+    <section id="favourites" class="favourites section-space">
+      <span class="vertical-label">From our tawa — to your table</span>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">The tiffin you’ll crave on repeat</span>
+          <h2>PICK YOUR<br><span class="tomato-text">NEXT FAVOURITE.</span></h2>
+        </div>
+        <div class="carousel-controls">
+          <a href="recipes.html" class="text-link">
+            All dishes &amp; recipes
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <div class="carousel-arrows">
+            <button type="button" class="circle-button butter" id="rail-prev" aria-label="Previous dishes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </button>
+            <button type="button" class="circle-button green" id="rail-next" aria-label="Next dishes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-rail" id="home-recipe-rail"></div>
+      <p class="rail-note">Stone-ground fresh at dawn, roasted in pure cow ghee, and served with three signature chutneys.</p>
+    </section>
+
+    <!-- Section 2: Full-Bleed Table Banner -->
+    <section class="table-banner">
+      <img src="assets/south-indian-feast.jpg" alt="A shared South Indian tiffin feast of paper dosa, podi idli, medu vada, pongal and filter coffee" loading="lazy">
+      <div class="table-banner-content">
+        <span class="eyebrow">A full banana leaf. A happy heart.</span>
+        <h2>TIFFIN IS A<br>LOVE LANGUAGE.</h2>
+      </div>
+      <div class="table-banner-caption">And this is how we serve it.</div>
+    </section>
+
+    <!-- Section 3: About Section -->
+    <section id="about" class="about-section">
+      <div class="about-photo">
+        <img src="assets/founder-kitchen.jpg" alt="Chef preparing ghee podi tiffin in the sunlit Rameshwaram Cafe kitchen" loading="lazy">
+        <div class="photo-note">The tawa is always warm.</div>
+      </div>
+      <div class="about-panel">
+        <span class="vertical-label">Stone-ground batters. Pure ghee. Always fresh.</span>
+        <div class="inner-frame">
+          <span class="eyebrow">A little about our cafe</span>
+          <h2>WELCOME TO<br>RAMESHWARAM.</h2>
+          <p>Rameshwaram Cafe began with a simple promise: honour the timeless South Indian tiffin counter—where batter is fermented overnight, podis are roasted in small batches, and filter coffee is poured with theatre.</p>
+          <p>Whether you stop by at 7 AM for a quick ghee podi idli before work or gather with family over a weekend dosa feast, every plate is cooked to order and served hot off the tawa.</p>
+          <p class="handwritten">Good filter coffee tastes even better together.</p>
+          <a href="recipes.html" class="text-link">
+            Explore our recipes &amp; menu
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Kitchen Stories Video Feature -->
+    <section class="cook-along section-space">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Less rushing. More roasting.</span>
+          <h2>INSIDE OUR<br><span class="tomato-text">MORNING KITCHEN.</span></h2>
+        </div>
+        <a href="videos.html" class="text-link">
+          Watch the kitchen stories
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div class="video-preview-wrap">
+        <a href="videos.html" class="video-preview">
+          <img src="assets/south-indian-feast.jpg" alt="Rameshwaram Cafe morning tiffin kitchen preview" loading="lazy">
+          <span class="play-button" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </span>
+          <div class="video-preview-bottom">
+            <div>
+              <span class="eyebrow">The tiffin watchlist</span>
+              <h3>YOUR FILTER COFFEE ERA STARTS HERE.</h3>
+              <div class="video-preview-sub">Watch. Brew. Savour every sip.</div>
+            </div>
+            <span class="press-play">
+              PRESS PLAY
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+      <p class="rail-note">Step inside our 5 AM batter grinding, ghee podi tempering, and brass-filter coffee ritual.</p>
+    </section>
+
+    <!-- Section 5: Pantry & Book Feature -->
+    <section class="cookbook-feature">
+      <div class="cookbook-feature-media">
+        <img src="assets/ghee-podi-idli.jpg" alt="Rameshwaram Cafe house gunpowder podi and tiffin book" loading="lazy">
+        <div class="cookbook-sticker">A LITTLE PIECE OF OUR CAFE.</div>
+      </div>
+      <div class="cookbook-feature-copy">
+        <span class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Our pantry &amp; recipe book
+        </span>
+        <h2>FROM OUR<br>TAWA TO<br><span class="tomato-text">YOUR KITCHEN.</span></h2>
+        <p>Signature gunpowder podi, house-roasted filter coffee blend, and our hardcover recipe book—everything you need to bring Rameshwaram Cafe home.</p>
+        <p class="cookbook-italic">The Rameshwaram Cafe Table — South Indian roots, morning rituals.</p>
+        <a href="cookbook.html" class="pill-button green">
+          Explore the pantry &amp; book
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <div class="cookbook-price-note">AVAILABLE TO PRE-ORDER · $24.00</div>
+      </div>
+    </section>
+
+    <!-- Section 6: Book a Table CTA -->
+    <section class="book-table-cta">
+      <div class="book-table-inner">
+        <img src="assets/south-indian-feast.jpg" alt="Shared table at Rameshwaram Cafe" loading="lazy">
+        <div class="book-table-copy">
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            A seat at the counter
+          </span>
+          <h2>COME AND<br>SIT WITH<br><span class="tomato-text">US.</span></h2>
+          <p>Reserve a table at Rameshwaram Cafe. Pick a date and time, hold your spot with a small deposit, and we’ll have the filter coffee ready.</p>
+          <div class="book-table-actions">
+            <a href="book.html" class="pill-button butter">
+              Book a table
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="menu.html" class="hero-text-link">
+              Or order pickup
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="newsletter-mount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const rail = document.getElementById("home-recipe-rail");
+      rail.innerHTML = window.CAFE_DATA.recipes.map(window.renderRecipeCard).join("");
+
+      const prev = document.getElementById("rail-prev");
+      const next = document.getElementById("rail-next");
+      const scrollStep = () => Math.max(rail.clientWidth * 0.72, 300);
+
+      prev.addEventListener("click", () => rail.scrollBy({ left: -scrollStep(), behavior: "smooth" }));
+      next.addEventListener("click", () => rail.scrollBy({ left: scrollStep(), behavior: "smooth" }));
+    });
+  </script>
+</body>
+</html>
