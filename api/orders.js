@@ -39,11 +39,15 @@ module.exports = async function handler(req, res) {
         items: body.items || [],
         total: body.total || 0
       };
-      await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
         method: "POST",
         headers: sbHeaders(),
         body: JSON.stringify(payload)
       });
+      if (!r.ok) {
+        const errText = await r.text();
+        return res.status(r.status).json({ ok: false, error: errText });
+      }
       return res.status(200).json({
         ok: true,
         ticket: { orderId, status: "New", items: payload.items, total: payload.total, createdAt: new Date().toISOString() }
