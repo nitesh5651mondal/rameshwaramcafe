@@ -573,6 +573,52 @@
   cursor: pointer;
 }
 
+/* ==========================================================================
+   MOBILE SMOOTHNESS & TOUCH PERFORMANCE (<= 767px)
+   ========================================================================== */
+html, body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+button, a, select, input {
+  touch-action: manipulation;
+}
+
+.full-menu-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 340px;
+}
+
+@media (hover: none) {
+  .full-menu-card:hover,
+  .full-menu-card:hover .full-menu-card-img img,
+  .pill-button:hover,
+  .nav-pill:hover,
+  .menu-cat-tab:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .menu-cat-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+    margin-bottom: 28px;
+  }
+  .menu-cat-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .menu-cat-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
 /* Search Autocomplete Dropdown (#recipe-search) */
 .search-box {
   position: relative;
