@@ -391,10 +391,10 @@ document.addEventListener("DOMContentLoaded", () => {
           menuPage: "/menu-pages/page-4.jpg",
           items: [
             { name: "Cashew Peas Pulao", price: 320, desc: "Fragrant basmati rice cooked with cashews, green peas, and aromatic spices.", img: "demo-crops/cashew-peas-pulao.jpg" },
-            { name: "Paneer Pulao", price: 300, desc: "Basmati rice cooked with freshly ground pulao masala, onions, herbs, and paneer.", img: "demo-crops/paneer-pulao.jpg" },
-            { name: "Jeera Rice", price: 250, desc: "Fluffy, perfectly cooked basmati rice tempered with cumin.", img: "demo-crops/jeera-rice.jpg" },
-            { name: "Mushroom Biryani", price: 300, desc: "Traditional biryani featuring marinated mushrooms cooked with fragrant rice and spices.", img: "demo-crops/mushroom-biryani.jpg" },
-            { name: "Veg. Pulao", price: 270, desc: "Fluffy, flavourful rice with an assortment of vegetables and mild spices.", img: "demo-crops/veg-pulao.jpg" },
+            { name: "Paneer Pulao", price: 300, desc: "Basmati rice cooked with freshly ground pulao masala, onions, herbs, and paneer.", img: "assets/paneer-pulao-hq.jpg" },
+            { name: "Jeera Rice", price: 250, desc: "Fluffy, perfectly cooked basmati rice tempered with cumin.", img: "assets/jeera-rice-hq.jpg" },
+            { name: "Mushroom Biryani", price: 300, desc: "Traditional biryani featuring marinated mushrooms cooked with fragrant rice and spices.", img: "assets/mushroom-biryani-hq.jpg" },
+            { name: "Veg. Pulao", price: 270, desc: "Fluffy, flavourful rice with an assortment of vegetables and mild spices.", img: "assets/veg-pulao-hq.jpg" },
             { name: "Paneer Biryani", price: 330, desc: "Delectable Indian rice dish made with paneer, fragrant basmati rice, and biryani spices.", img: "demo-crops/paneer-biryani.jpg" },
             { name: "Mushroom Pulao", price: 300, desc: "Pulao made with white button mushrooms, basmati rice, coconut milk, and herbs.", img: "demo-crops/mushroom-pulao.jpg" },
             { name: "Spl. Biryani", price: 300, desc: "Flavourful rice with succulent vegetables, Indian spices, and generous ghee.", img: "demo-crops/spl-biryani.jpg" }
@@ -406,9 +406,9 @@ document.addEventListener("DOMContentLoaded", () => {
           subtitle: "Freshly baked clay-oven rotis, naans, kulchas & parathas.",
           menuPage: "/menu-pages/page-9.jpg",
           items: [
-            { name: "Roti", price: 70, desc: "Round whole-wheat flatbread baked in a clay tandoor.", img: "demo-crops/butter-roti.jpg" },
+            { name: "Roti", price: 70, desc: "Round whole-wheat flatbread baked in a clay tandoor.", img: "assets/roti-hq.jpg" },
             { name: "Butter Roti", price: 80, desc: "Round wheat flatbread drizzled with a rich dollop of butter.", img: "demo-crops/butter-roti.jpg" },
-            { name: "Plain Naan", price: 70, desc: "Traditional refined-flour bread baked in a clay tandoor.", img: "demo-crops/butter-naan.jpg" },
+            { name: "Plain Naan", price: 70, desc: "Traditional refined-flour bread baked in a clay tandoor.", img: "assets/plain-naan-hq.jpg" },
             { name: "Butter Naan", price: 80, desc: "Soft tandoori naan brushed generously with butter.", img: "demo-crops/butter-naan.jpg" },
             { name: "Phulka (2)", price: 60, desc: "Soft, puffed whole-wheat flatbread roasted directly on flame.", img: "demo-crops/butter-roti.jpg" },
             { name: "Tandoori Paratha", price: 100, desc: "Flaky whole-wheat bread cooked crisp in a clay tandoor.", img: "demo-crops/tandoori-paratha.jpg" },
