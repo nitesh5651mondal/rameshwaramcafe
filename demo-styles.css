@@ -619,7 +619,11 @@ button, a, select, input {
   }
 }
 
-/* Search Autocomplete Dropdown (#recipe-search) */
+/* Remove "Book a table" from header, mobile menu, footer, and homepage */
+a[href="book.html"],
+.book-table-cta {
+  display: none !important;
+}
 .search-box {
   position: relative;
 }

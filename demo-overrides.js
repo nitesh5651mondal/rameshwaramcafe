@@ -135,16 +135,12 @@ document.addEventListener("DOMContentLoaded", () => {
           cartRootEl.parentNode.insertBefore(card, cartRootEl);
         }
         card.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
-            <span class="eyebrow" style="color: var(--crimson, #B50E2A);">Order Confirmed · Firing on the Tawa</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
             <span style="font-family: var(--display-font); font-size: 28px; color: var(--crimson, #B50E2A);">${ticket.orderId}</span>
-          </div>
-          <p style="margin-bottom:12px;">Show this ticket ID at the counter at <strong>श्री Rameshwaram Cafe</strong>. Ready in 15–20 minutes.</p>
-          <div style="font-size:14px; font-weight:600;">
-            ${(ticket.items || []).map((it) => `${it.qty}× ${it.title} (₹${it.price * it.qty})`).join(" · ")}
-            &nbsp;|&nbsp; <strong>Total Payout: ₹${ticket.total}</strong>
+            <strong style="font-family: var(--display-font); font-size: 26px; color: #2A1215;">Total Payout: ₹${ticket.total}</strong>
           </div>
         `;
+        cartRootEl.style.display = "none";
       };
 
       const savedTicket = sessionStorage.getItem("rameshwaram_last_ticket");
