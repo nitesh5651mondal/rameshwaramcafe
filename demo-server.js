@@ -5,24 +5,6 @@ const { URL } = require("url");
 
 const PORT = process.env.DEMO_PORT || 3001;
 const ROOT = __dirname;
-
-// Load .env if present
-const ENV_FILE = path.join(ROOT, ".env");
-if (fs.existsSync(ENV_FILE)) {
-  fs.readFileSync(ENV_FILE, "utf8")
-    .split(/\r?\n/)
-    .forEach((line) => {
-      const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
-      if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
-    });
-}
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_KEY;
-const sbHeaders = () => ({
-  apikey: SUPABASE_KEY,
-  Authorization: `Bearer ${SUPABASE_KEY}`,
-  "Content-Type": "application/json"
-});
 const ARTIFACT_IMG_DIR =
   "C:\\Users\\monda\\.gemini\\antigravity\\brain\\13370886-642a-493c-b1d4-c832b53403f0";
 
@@ -144,26 +126,6 @@ const server = http.createServer((req, res) => {
   const pathname = reqUrl.pathname;
 
   if (req.method === "GET" && pathname === "/api/orders") {
-    if (SUPABASE_URL && SUPABASE_KEY) {
-      fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, { headers: sbHeaders() })
-        .then((r) => r.json())
-        .then((rows) => {
-          const orders = (Array.isArray(rows) ? rows : []).map((row) => ({
-            orderId: row.order_id,
-            status: row.status,
-            items: row.items,
-            total: row.total,
-            createdAt: row.created_at
-          }));
-          res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" });
-          res.end(JSON.stringify({ ok: true, orders }));
-        })
-        .catch(() => {
-          res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
-          res.end(JSON.stringify({ ok: false }));
-        });
-      return;
-    }
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" });
     return res.end(JSON.stringify({ ok: true, orders: readOrders() }));
   }
@@ -171,22 +133,14 @@ const server = http.createServer((req, res) => {
   if (req.method === "POST" && pathname === "/api/orders") {
     let raw = "";
     req.on("data", (c) => { raw += c; });
-    req.on("end", async () => {
+    req.on("end", () => {
       try {
         const body = JSON.parse(raw || "{}");
         const orderId = `KOT-${Math.floor(1000 + Math.random() * 9000)}`;
         const ticket = { orderId, status: "New", ...body, createdAt: new Date().toISOString() };
-        if (SUPABASE_URL && SUPABASE_KEY) {
-          await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
-            method: "POST",
-            headers: sbHeaders(),
-            body: JSON.stringify({ order_id: orderId, status: "New", items: body.items || [], total: body.total || 0 })
-          });
-        } else {
-          const orders = readOrders();
-          orders.unshift(ticket);
-          writeOrders(orders);
-        }
+        const orders = readOrders();
+        orders.unshift(ticket);
+        writeOrders(orders);
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ ok: true, ticket }));
       } catch {
@@ -201,19 +155,11 @@ const server = http.createServer((req, res) => {
     const id = decodeURIComponent(pathname.replace("/api/orders/", ""));
     let raw = "";
     req.on("data", (c) => { raw += c; });
-    req.on("end", async () => {
+    req.on("end", () => {
       try {
         const body = JSON.parse(raw || "{}");
-        if (SUPABASE_URL && SUPABASE_KEY) {
-          await fetch(`${SUPABASE_URL}/rest/v1/orders?order_id=eq.${encodeURIComponent(id)}`, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ status: body.status || "Ready" })
-          });
-        } else {
-          const orders = readOrders().map((o) => (o.orderId === id ? { ...o, ...body } : o));
-          writeOrders(orders);
-        }
+        const orders = readOrders().map((o) => (o.orderId === id ? { ...o, ...body } : o));
+        writeOrders(orders);
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ ok: true }));
       } catch {
