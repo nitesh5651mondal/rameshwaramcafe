@@ -414,8 +414,8 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Tandoori Paratha", price: 100, desc: "Flaky whole-wheat bread cooked crisp in a clay tandoor.", img: "demo-crops/tandoori-paratha.jpg" },
             { name: "Stuffed Kulcha", price: 90, desc: "Soft leavened bread stuffed with spiced filling and glazed with melted butter.", img: "demo-crops/stuffed-kulcha.jpg" },
             { name: "Stuffed Paratha", price: 115, desc: "Wheat flatbread stuffed with spiced vegetables.", img: "demo-crops/stuffed-paratha.jpg" },
-            { name: "Garlic Naan", price: 90, desc: "Tandoori naan layered with roasted garlic and butter.", img: "demo-crops/garlic-naan.jpg" },
-            { name: "Cheese Paratha", price: 135, desc: "Cheesy stuffed paratha with a balanced blend of spices.", img: "demo-crops/cheese-paratha.jpg" },
+            { name: "Garlic Naan", price: 90, desc: "Tandoori naan layered with roasted garlic and butter.", img: "assets/garlic-naan-hq.jpg" },
+            { name: "Cheese Paratha", price: 135, desc: "Cheesy stuffed paratha with a balanced blend of spices.", img: "assets/cheese-paratha-hq.jpg" },
             { name: "Aloo Paratha", price: 110, desc: "Flatbread stuffed with mashed spiced potatoes.", img: "demo-crops/aloo-paratha.jpg" },
             { name: "Paneer Paratha", price: 140, desc: "Flatbread stuffed with grated spiced paneer.", img: "demo-crops/paneer-paratha.jpg" }
           ]
@@ -426,12 +426,12 @@ document.addEventListener("DOMContentLoaded", () => {
           subtitle: "Timing: 11:30 AM to 4:00 PM · 7:00 PM to 11:00 PM (Tandoori & Indo-Chinese)",
           menuPage: "/menu-pages/page-7.jpg",
           items: [
-            { name: "Achaari Paneer Tikka", price: 280, desc: "Cottage cheese cubes marinated in tangy pickling spices and grilled.", img: "demo-crops/paneer-tikka.jpg" },
-            { name: "Mushroom Tikka", price: 280, desc: "Mushrooms marinated in spices, herbs, and yogurt, grilled to perfection.", img: "demo-crops/mushroom-tikka.jpg" },
-            { name: "Hariyali Paneer Tikka", price: 280, desc: "Paneer cubes marinated in fresh green herb-chutney paste and grilled.", img: "demo-crops/paneer-tikka.jpg" },
-            { name: "Paneer Tikka", price: 280, desc: "Marinated paneer cubes cooked to perfection in a clay oven.", img: "demo-crops/paneer-tikka.jpg" },
+            { name: "Achaari Paneer Tikka", price: 280, desc: "Cottage cheese cubes marinated in tangy pickling spices and grilled.", img: "assets/achaari-paneer-tikka-hq.jpg" },
+            { name: "Mushroom Tikka", price: 280, desc: "Mushrooms marinated in spices, herbs, and yogurt, grilled to perfection.", img: "assets/mushroom-tikka-hq.jpg" },
+            { name: "Hariyali Paneer Tikka", price: 280, desc: "Paneer cubes marinated in fresh green herb-chutney paste and grilled.", img: "assets/hariyali-paneer-tikka-hq.jpg" },
+            { name: "Paneer Tikka", price: 280, desc: "Marinated paneer cubes cooked to perfection in a clay oven.", img: "assets/paneer-tikka-hq.jpg" },
             { name: "Veg. Spring Roll", price: 270, desc: "Crispy golden Indo-Chinese rolls stuffed with vegetables, served with tomato ketchup.", img: "demo-crops/veg-spring-roll.jpg" },
-            { name: "Paneer Manchurian (Dry / Gravy)", price: 300, desc: "Crispy paneer tossed in savoury Indo-Chinese Manchurian sauce.", img: "demo-crops/paneer-manchurian.jpg" },
+            { name: "Paneer Manchurian (Dry / Gravy)", price: 300, desc: "Crispy paneer tossed in savoury Indo-Chinese Manchurian sauce.", img: "assets/paneer-manchurian-hq.jpg" },
             { name: "Gobi Manchurian (Dry / Gravy)", price: 280, desc: "Crispy cauliflower fritters tossed in classic Manchurian sauce.", img: "demo-crops/gobi-manchurian.jpg" },
             { name: "Mushroom Manchurian (Dry / Gravy)", price: 300, desc: "Crispy fried mushrooms tossed with onion, capsicum, and Manchurian sauce.", img: "demo-crops/mushroom-manchurian.jpg" },
             { name: "Baby Corn Pepper Fry", price: 300, desc: "Baby corn and bell peppers cooked in a cracked black pepper masala.", img: "demo-crops/babycorn-pepper-fry.jpg" },
