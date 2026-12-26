@@ -14,6 +14,7 @@ if (window.CAFE_DATA && Array.isArray(window.CAFE_DATA.recipes)) {
     "ghee-podi-idli": 65,
     "masala-roast-dosa": 90,
     "brass-davara-filter-coffee": 30,
+    "benne-masala-dosa": 95,
     "crispy-medu-vada": 45,
     "ven-pongal-sambar": 65,
     "rameshwaram-tiffin-platter": 135

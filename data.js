@@ -72,32 +72,32 @@ window.CAFE_DATA = {
       ]
     },
     {
-      slug: "brass-davara-filter-coffee",
-      title: "Brass Davara Filter Coffee",
-      subtitle: "Frothy chicory-roast perfection",
-      description: "80:20 Arabica-chicory decoction slow-dripped in a brass filter, whisked with boiling farm milk and poured for signature foam.",
-      cuisine: "Filter Brew",
-      mealType: "Beverage",
+      slug: "benne-masala-dosa",
+      title: "Benne (Butter) Masala Dosa",
+      subtitle: "Davangere-style white butter dosa",
+      description: "Rich, spongy-yet-crisp Davangere-style dosa loaded with fresh white butter and spiced potato masala.",
+      cuisine: "Karnataka",
+      mealType: "Breakfast",
       time: "10 min",
       timeLong: "10 minutes",
-      serves: "Serves 2",
+      serves: "Serves 1",
       dot: "butter",
-      price: 4.50,
-      pickupNote: "Served piping hot · Ready in 5 min",
-      image: "assets/filter-coffee.jpg",
-      alt: "Traditional South Indian Filter Coffee in a gleaming brass davara and tumbler",
-      note: "Never boil the decoction directly—just pour freshly boiled water over gently tamped grounds and let gravity do the work.",
+      price: 95,
+      pickupNote: "Served piping hot · Ready in 10 min",
+      image: "demo-crops/benne-masala-dosa.jpg",
+      alt: "Rich, spongy-yet-crisp Davangere-style Benne Masala Dosa topped with fresh white butter",
+      note: "The secret to authentic Davangere benne dosa is a generous scoop of fresh, unsalted white butter on a medium-hot iron griddle.",
       ingredients: [
-        "4 tbsp finely ground South Indian filter coffee (80% coffee, 20% chicory)",
-        "1 cup freshly boiled water",
-        "1.5 cups full-cream milk, brought to a rolling boil",
-        "2 tsp raw cane sugar (or to taste)"
+        "1 ladle fermented Davangere dosa batter",
+        "2 tbsp fresh white butter (benne)",
+        "1 scoop spiced turmeric potato masala",
+        "Coconut chutney and hot sambar for serving"
       ],
       steps: [
-        "Add coffee powder to the upper chamber of a traditional brass coffee filter and press lightly with the plunger.",
-        "Pour boiling water over the plunger, cover, and let the rich first-press decoction drip for 12–15 minutes.",
-        "Spoon 2–3 tablespoons of decoction and sugar into a warm brass tumbler.",
-        "Pour in steaming frothy milk and pull between the davara and tumbler from a height to build a silky foam."
+        "Spread a thick-yet-even ladle of fermented batter onto a seasoned cast-iron tawa.",
+        "Add a generous dollop of fresh white butter around the edges and on top as it crisps.",
+        "Once golden-brown outside and spongy inside, spoon warm potato masala in the center.",
+        "Fold gently and serve hot with creamy coconut chutney and aromatic sambar."
       ]
     },
     {

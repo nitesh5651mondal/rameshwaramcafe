@@ -41,27 +41,6 @@
             </button>
           </div>
         </div>
-        <div class="filter-group">
-          <label for="cuisine-filter">Style</label>
-          <select id="cuisine-filter">
-            <option value="all">All styles</option>
-            <option value="South Indian">South Indian</option>
-            <option value="Karnataka">Karnataka</option>
-            <option value="Tamil">Tamil</option>
-            <option value="Heritage">Heritage</option>
-            <option value="Filter Brew">Filter Brew</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label for="meal-filter">Meal type</label>
-          <select id="meal-filter">
-            <option value="all">Any time of day</option>
-            <option value="Breakfast">Breakfast</option>
-            <option value="Lunch">Lunch</option>
-            <option value="Snacks">Snacks</option>
-            <option value="Beverage">Beverage</option>
-          </select>
-        </div>
       </form>
 
       <div class="recipe-count" id="recipe-count">6 signature dishes &amp; recipes</div>
@@ -78,22 +57,15 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("recipe-search");
-      const cuisineSelect = document.getElementById("cuisine-filter");
-      const mealSelect = document.getElementById("meal-filter");
       const countEl = document.getElementById("recipe-count");
       const gridEl = document.getElementById("recipes-grid");
       const form = document.getElementById("recipe-filter-form");
 
       function applyFilters(withLoading) {
         const q = searchInput.value.trim().toLowerCase();
-        const cuisine = cuisineSelect.value;
-        const meal = mealSelect.value;
 
         const filtered = window.CAFE_DATA.recipes.filter((r) => {
-          const matchQ = !q || r.title.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q);
-          const matchC = cuisine === "all" || r.cuisine === cuisine;
-          const matchM = meal === "all" || r.mealType === meal;
-          return matchQ && matchC && matchM;
+          return !q || r.title.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q);
         });
 
         if (withLoading) {
@@ -107,7 +79,7 @@
       function renderList(items) {
         countEl.textContent = `${items.length} ${items.length === 1 ? "signature dish" : "signature dishes"} to explore`;
         if (items.length === 0) {
-          gridEl.innerHTML = `<p style="grid-column: 1/-1; font-style: italic;">No dishes matched that search. Try clearing a filter or searching for “dosa” or “idli”.</p>`;
+          gridEl.innerHTML = `<p style="grid-column: 1/-1; font-style: italic;">No dishes matched that search. Try searching for “dosa” or “idli”.</p>`;
           return;
         }
         gridEl.innerHTML = items.map(window.renderRecipeCard).join("");
@@ -115,8 +87,6 @@
 
       form.addEventListener("submit", (e) => { e.preventDefault(); applyFilters(true); });
       searchInput.addEventListener("input", () => applyFilters(false));
-      cuisineSelect.addEventListener("change", () => applyFilters(true));
-      mealSelect.addEventListener("change", () => applyFilters(true));
 
       applyFilters(false);
     });
